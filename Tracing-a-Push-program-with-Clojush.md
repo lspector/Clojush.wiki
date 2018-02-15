@@ -36,3 +36,9 @@ Then you can finally trace the program:
 The third argument (`true`) is optional. Without it `run-push` will simply run your program and return the final state. With it included and set to `true`, `run-push` prints out the contents of _all_ the stacks (including quite a few you're probably not using) at every execution step so you can see what's going on.
 
 Out of the box this is going to use the default values of globals like `global-evalpush-limit` and `global-max-points`. If you evolved this program in a setup that used different values for those you'll want to set them to "your" values before you call `run-push`. Otherwise you might get quite different behaviors, e.g., the program might "time out" earlier or later than it did in your evolutionary run, yielding totally different answers.
+
+You can set these parameters to your values by calling `reset-globals` (which is in `clojush.args`) with a map of the parameter/value pairs that you want to set, such as:
+
+```
+(reset-globals {:global-evalpush-limit 100000 :global-max-points 2000})
+```
