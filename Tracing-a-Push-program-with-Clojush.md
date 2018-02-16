@@ -40,5 +40,5 @@ Out of the box this is going to use the default values of globals like `global-e
 You can set these parameters to your values by calling `reset-globals` (which is in `clojush.args`) with a map of the parameter/value pairs that you want to set, such as:
 
 ```
-(reset-globals {:global-evalpush-limit 100000 :global-max-points 2000})
+(reset-globals {:evalpush-limit 100000 :max-points 2000})
 ```
